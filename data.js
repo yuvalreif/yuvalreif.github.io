@@ -8,9 +8,8 @@ const personalInfo = {
     photo: "src/profile.png",
 
     bio: [
-        "I'm a PhD candidate at the Hebrew University of Jerusalem, advised by <a href=\"https://schwartz-lab-huji.github.io/\" target=\"_blank\">Prof. Roy Schwartz</a>. My research focuses on the interface between text and language models: how text is segmented into units for processing, and how models build word representations from them.",
-        "By combining interpretability analyses with pretraining experiments, I aim to design vocabularies that make language models more efficient to train and serve, across languages. This work ranges from pretraining models with structured tokens to adapting the vocabularies of existing models. I'd also like to take these questions beyond text, to any data cut into discrete units.",
-        "Before my PhD, I spent four years developing computer vision models at Mobileye. If you're working on similar questions, I'm always happy to chat or brainstorm.",
+        "I'm a PhD candidate at the Hebrew University of Jerusalem, advised by <a href=\"https://schwartz-lab-huji.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Roy Schwartz</a>. I study how LLMs build words and meaning from tokens, and use this to redesign their vocabularies: from pretraining models with structured tokens to adapting existing ones, making LLMs cheaper to train and serve across languages.",
+        "I'd like to take these questions beyond text, to any data cut into discrete units. If you're working on similar questions, I'm always happy to chat or brainstorm.",
     ],
 
     // Social links - update URLs as needed
