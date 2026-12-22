@@ -8,8 +8,7 @@ const personalInfo = {
     photo: "src/profile.png",
 
     bio: [
-        "I'm a PhD candidate at the Hebrew University of Jerusalem, advised by <a href=\"https://schwartz-lab-huji.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Roy Schwartz</a>. I study how LLMs build words and meaning from tokens, and use this to redesign their vocabularies: from pretraining models with structured tokens to adapting existing ones, making LLMs cheaper to train and serve across languages.",
-        "I'd like to take these questions beyond text, to any data cut into discrete units. If you're working on similar questions, I'm always happy to chat or brainstorm.",
+        "I'm a PhD candidate at the Hebrew University of Jerusalem, advised by <a href=\"https://schwartz-lab-huji.github.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Prof. Roy Schwartz</a>. I study how LLMs build words and meaning from tokens, and use this to redesign their vocabularies: from pretraining models with structured tokens to adapting existing ones, making LLMs cheaper to train and serve across languages. If you're working on similar questions, I'm always happy to chat or brainstorm.",
     ],
 
     // Social links - update URLs as needed
