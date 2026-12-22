@@ -3,65 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Yuval Reif - PhD Student in Computer Science at Hebrew University of Jerusalem">
+    <meta name="description" content="Yuval Reif: PhD candidate at the Hebrew University of Jerusalem, working on tokenization, efficiency and pretraining of language models.">
     <meta name="author" content="Yuval Reif">
     <title>Yuval Reif</title>
-
-    <!-- Google Fonts - Using Inter for a clean, modern look -->
+    <link rel="canonical" href="https://yuvalreif.github.io/">
+    <link rel="icon" href="src/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="src/icon.png">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Yuval Reif">
+    <meta property="og:description" content="PhD candidate at the Hebrew University of Jerusalem, working on tokenization, efficiency and pretraining of language models.">
+    <meta property="og:url" content="https://yuvalreif.github.io/">
+    <meta property="og:image" content="https://yuvalreif.github.io/src/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yuval Reif">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yuval Reif",
+        "url": "https://yuvalreif.github.io/",
+        "image": "https://yuvalreif.github.io/src/profile.png",
+        "jobTitle": "PhD candidate",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "The Hebrew University of Jerusalem" },
+        "knowsAbout": ["Tokenization", "Efficiency", "Pretraining", "Language models", "Multilingual NLP"],
+        "sameAs": [
+            "https://scholar.google.com/citations?user=6gOquYMAAAAJ",
+            "https://github.com/yuvalreif",
+            "https://x.com/YuvalReif"
+        ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Academicons for academic icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-
-    <!-- Custom CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inconsolata:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#publications" class="nav-link">Publications</a>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main class="container">
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="about-header">
-                <img id="profile-photo" class="profile-photo" src="" alt="Yuval Reif">
-                <div class="about-text">
-                    <h1 class="name" id="name-display"></h1>
-                    <div class="bio" id="bio-display"></div>
-                    <div class="social-links" id="social-links">
-                        <!-- Social links will be populated by JavaScript -->
-                    </div>
+    <main>
+        <header>
+            <div>
+                <h1><span>Yuval</span> <span>Reif</span></h1>
+                <div class="switch" id="switch" hidden>
+                    <span id="switch-label">Read this as</span>
+                    <div class="options" id="switch-options" role="group" aria-labelledby="switch-label"></div>
+                    <span id="token-count" aria-live="polite"></span>
                 </div>
+                <div class="bio" id="bio"></div>
+                <div class="contact" id="contact"></div>
             </div>
+            <img class="photo" id="photo" src="src/profile.png" alt="Yuval Reif">
+        </header>
+
+        <section id="news">
+            <h2>News</h2>
+            <ul class="news" id="news-list"></ul>
         </section>
 
-        <!-- Publications Section -->
-        <section id="publications" class="section">
-            <h2 class="section-title">Publications</h2>
-            <div id="publications-list" class="publications-list">
-                <!-- Publications will be populated by JavaScript -->
-            </div>
+        <section id="publications">
+            <h2>Publications</h2>
+            <div id="publications-list"></div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; <span id="current-year"></span> Yuval Reif</p>
-    </footer>
+    <!-- static text: start (generated from data.js by make_static.mjs) -->
+    <noscript>
+    <style>main > section { display: none; }</style>
+    <div style="max-width: 980px; margin: 0 auto; padding: 0 24px 72px">
+    <p>I'm a PhD candidate at the Hebrew University of Jerusalem, advised by <a href="https://schwartz-lab-huji.github.io/" target="_blank">Prof. Roy Schwartz</a>. My research focuses on the interface between text and language models: how text is segmented into units for processing, and how models build word representations from them.</p>
+    <p>By combining interpretability analyses with pretraining experiments, I aim to design vocabularies that make language models more efficient to train and serve, across languages. This work ranges from pretraining models with structured tokens to adapting the vocabularies of existing models. I'd also like to take these questions beyond text, to any data cut into discrete units.</p>
+    <p>Before my PhD, I spent four years developing computer vision models at Mobileye. If you're working on similar questions, I'm always happy to chat or brainstorm.</p>
+    <p><a href="mailto:yuval.reif@gmail.com">yuval.reif@gmail.com</a></p>
+    <h2>News</h2>
+    <ul>
+    <li>Dec 2026: Invited talks at Bar-Ilan University and at Ben-Gurion University (Yuval Pinter's lab): <em>The Vocabulary as a Design Space: From Word Representations to Efficient Tokenization</em>.</li>
+    <li>Nov 2026: We are organizing <a href="https://iscol-meeting.github.io/iscol2026/" target="_blank" rel="noopener noreferrer">ISCOL 2026</a>, the Israel Seminar on Computational Linguistics. It will be held on December 23, 2026 at the Hebrew University of Jerusalem. Come share your work, meet the Israeli NLP community, and say hi!</li>
+    <li>Jul 2026: Two papers accepted to COLM 2026: <a href="https://co-bpe.github.io" target="_blank" rel="noopener noreferrer">More Than Words</a> (Oral) and <a href="https://arxiv.org/abs/2604.15574" target="_blank" rel="noopener noreferrer">Why Fine-Tuning Encourages Hallucinations and How to Fix It</a>.</li>
+    <li>Apr 2026: Two papers accepted to ACL 2026: <a href="https://arxiv.org/abs/2504.01137" target="_blank" rel="noopener noreferrer">Follow the Flow</a> (main conference) and <a href="https://vocabdiet.github.io" target="_blank" rel="noopener noreferrer">Vocab Diet</a> (Findings).</li>
+    <li>Jan 2025: <a href="https://arxiv.org/abs/2410.05864" target="_blank" rel="noopener noreferrer">From Tokens to Words</a> accepted to ICLR 2025.</li>
+    </ul>
+    <h2>Publications</h2>
+    <h3>More Than Words: Compositional Tokenization for Efficient Language Models</h3><p>Yuval Reif, Guy Kaplan, Roy Schwartz. COLM 2026 (Oral).</p><p>CoBPE represents a phrase like <em>On the table.</em> as a single token: a base word (<em>table</em>) with reusable modifiers for function words, punctuation and capitalization. In pretraining from scratch, it shortens sequences by 30% and improves downstream performance over standard BPE at matched training compute.</p><p><a href="https://arxiv.org/abs/2610.05597">Paper</a> <a href="https://co-bpe.github.io">Project page</a> <a href="https://github.com/schwartz-lab-NLP/cobpe">Code</a></p>
+    <h3>Why Fine-Tuning Encourages Hallucinations and How to Fix It</h3><p>Guy Kaplan, Zorik Gekhman, Zhen Zhu, Lotem Rozner, Yuval Reif, Swabha Swayamdipta, Derek Hoiem, Roy Schwartz. COLM 2026.</p><p>Fine-tuning on new facts can make a language model hallucinate about facts it already knew. We find that a main driver is interference between similar facts, and show that self-distillation lets the model learn new facts while minimizing the forgetting.</p><p><a href="https://arxiv.org/abs/2604.15574">Paper</a> <a href="https://github.com/schwartz-lab-NLP/finetuning-hallucinations">Code</a></p>
+    <h3>The Roots of Performance Disparity in Multilingual Language Models: Intrinsic Modeling Difficulty or Design Choices?</h3><p>Chen Shani, Yuval Reif, Nathan Roll, Dan Jurafsky, Ekaterina Shutova. Survey.</p><p>Multilingual language models perform unevenly across languages. This survey asks whether the gaps reflect intrinsic linguistic difficulty or design choices such as tokenization, encoding and data exposure, and gives recommendations for more balanced models.</p><p><a href="https://arxiv.org/abs/2601.07220">Paper</a></p>
+    <h3>Vocab Diet: Reshaping the Vocabulary of LLMs via Vector Arithmetic</h3><p>Yuval Reif, Guy Kaplan, Roy Schwartz. ACL 2026, Findings.</p><p>LLM vocabularies store <em>walk</em>, <em>walked</em> and <em>Walk</em> as separate tokens. We show that such forms can be composed from a base word and a shared transformation vector, freeing 10–40% of vocabulary slots with minimal impact on downstream performance.</p><p><a href="https://arxiv.org/abs/2510.17001">Paper</a> <a href="https://vocabdiet.github.io">Project page</a> <a href="https://github.com/schwartz-lab-NLP/VocabDiet">Code</a></p>
+    <h3>Follow the Flow: On Information Flow Across Textual Tokens in Text-to-Image Models</h3><p>Guy Kaplan, Michael Toker, Yuval Reif, Yonatan Belinkov, Roy Schwartz. ACL 2026.</p><p>We trace how meaning is distributed across tokens in the text encoders of text-to-image models. One or two tokens usually carry a whole expression, but words sometimes leak into each other: in <em>a pool by a table</em>, the token <em>pool</em> comes to represent a pool table.</p><p><a href="https://arxiv.org/abs/2504.01137">Paper</a></p>
+    <h3>From Tokens to Words: On the Inner Lexicon of LLMs</h3><p>Guy Kaplan, Matanel Oren, Yuval Reif, Roy Schwartz. ICLR 2025.</p><p>LLMs read words as sub-word tokens. We show that they fuse these tokens back into whole-word representations in their early layers, drawing on an inner lexicon that extends beyond the tokenizer's vocabulary, and use this to add new words without finetuning.</p><p><a href="https://arxiv.org/abs/2410.05864">Paper</a> <a href="https://github.com/schwartz-lab-NLP/Tokens2Words">Code</a></p>
+    <h3>Beyond Performance: Quantifying and Mitigating Label Bias in LLMs</h3><p>Yuval Reif, Roy Schwartz. NAACL 2024.</p><p>LLMs often favor certain labels regardless of the input. We measure this label bias across 279 tasks and ten LLMs, find that it persists even after debiasing, and introduce a calibration method that reduces both bias and error.</p><p><a href="https://arxiv.org/abs/2405.02743">Paper</a> <a href="https://github.com/schwartz-lab-NLP/label-bias">Code</a></p>
+    <h3>Fighting Bias with Bias: Promoting Model Robustness by Amplifying Dataset Biases</h3><p>Yuval Reif, Roy Schwartz. ACL 2023, Findings.</p><p>Prior work filters biased examples out of training sets. We argue for amplifying them instead. Bias-amplified training splits with anti-biased test splits give a harder and more revealing test of model robustness.</p><p><a href="https://arxiv.org/abs/2305.18917">Paper</a> <a href="https://github.com/schwartz-lab-NLP/fight-bias-with-bias">Code</a></p>
+    </div>
+    </noscript>
+    <!-- static text: end -->
 
-    <!-- Load data and main script -->
+    <!-- Content is in data.js; tokens.js holds the bio's tokenizations -->
     <script src="data.js"></script>
+    <script src="tokens.js"></script>
+    <script src="drawings.js"></script>
     <script src="main.js"></script>
 </body>
 </html>

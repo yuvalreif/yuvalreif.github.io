@@ -1,250 +1,151 @@
-// Main JavaScript for rendering content and handling interactions
+const byId = id => document.getElementById(id);
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Populate personal info
-    populatePersonalInfo();
+function make(tag, className, html) {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+}
 
-    // Populate publications
-    populatePublications();
+const plainText = html => make('div', '', html).textContent;
+const externalLink = (url, text) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
-    // Set current year in footer
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-});
+/* Bio, as text or as tokens */
 
-function populatePersonalInfo() {
-    // Name
-    document.getElementById('name-display').textContent = personalInfo.name;
+const bioViews = [['text', 'Text'], ['bpe', 'BPE'], ['cobpe', 'CoBPE']];
 
-    // Profile photo
-    const profilePhoto = document.getElementById('profile-photo');
-    if (personalInfo.photo) {
-        profilePhoto.src = personalInfo.photo;
+function tokenSpan(token) {
+    const span = make('span', 'token');
+    if (Array.isArray(token)) {  // CoBPE: [modifiers before, base, modifiers after]
+        const base = make('b');
+        base.textContent = token[1];
+        span.append(token[0], base, token[2]);
     } else {
-        // Hide photo if not provided
-        profilePhoto.style.display = 'none';
+        span.textContent = token;
     }
-
-    // Bio paragraphs (using innerHTML to support links)
-    const bioContainer = document.getElementById('bio-display');
-    personalInfo.bio.forEach(paragraph => {
-        const p = document.createElement('p');
-        p.innerHTML = paragraph; // Use innerHTML to support HTML links
-        bioContainer.appendChild(p);
-    });
-
-    // Social links
-    const socialLinksContainer = document.getElementById('social-links');
-
-    // Add social media icons
-    const socialIcons = [
-        { platform: 'twitter', icon: 'fab fa-twitter', url: personalInfo.links.twitter },
-        { platform: 'scholar', icon: 'ai ai-google-scholar', url: personalInfo.links.scholar },
-        { platform: 'github', icon: 'fab fa-github', url: personalInfo.links.github }
-    ];
-
-    socialIcons.forEach(social => {
-        const link = document.createElement('a');
-        link.href = social.url;
-        link.className = 'social-link';
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.innerHTML = `<i class="${social.icon}"></i>`;
-        link.setAttribute('aria-label', social.platform);
-        socialLinksContainer.appendChild(link);
-    });
-
-    // Add email link
-    const emailLink = document.createElement('a');
-    emailLink.href = personalInfo.links.email;
-    emailLink.className = 'email-link';
-    emailLink.innerHTML = `<i class="fas fa-envelope"></i> ${personalInfo.email}`;
-    socialLinksContainer.appendChild(emailLink);
+    return span;
 }
 
-function populatePublications() {
-    const publicationsList = document.getElementById('publications-list');
-
-    publications.forEach((pub, index) => {
-        const pubDiv = document.createElement('div');
-        pubDiv.className = 'publication';
-
-        // Header with title and year
-        const header = document.createElement('div');
-        header.className = 'publication-header';
-
-        const title = document.createElement('h3');
-        title.className = 'publication-title';
-        title.textContent = pub.title;
-
-        const year = document.createElement('div');
-        year.className = 'publication-year';
-        year.textContent = pub.year;
-
-        header.appendChild(title);
-        header.appendChild(year);
-        pubDiv.appendChild(header);
-
-        // Authors
-        const authors = document.createElement('div');
-        authors.className = 'publication-authors';
-        authors.textContent = pub.authors;
-        pubDiv.appendChild(authors);
-
-        // Venue
-        const venue = document.createElement('div');
-        venue.className = 'publication-venue';
-        venue.textContent = pub.status ? `${pub.venue} (${pub.status})` : pub.venue;
-        pubDiv.appendChild(venue);
-
-        // Description (if available)
-        if (pub.description && pub.description.trim() !== '') {
-            const description = document.createElement('div');
-            description.className = 'publication-description';
-            description.innerHTML = pub.description; // Use innerHTML to support HTML formatting
-            pubDiv.appendChild(description);
-        }
-
-        // Abstract (if available)
-        if (pub.abstract && !pub.abstract.includes('PLACEHOLDER') && pub.abstract.trim() !== '') {
-            const abstract = document.createElement('div');
-            abstract.className = 'publication-abstract';
-            abstract.innerHTML = pub.abstract; // Use innerHTML to support HTML formatting
-            pubDiv.appendChild(abstract);
-        }
-
-        // Links
-        const linksDiv = document.createElement('div');
-        linksDiv.className = 'publication-links';
-
-        // Paper link
-        if (pub.links.paper) {
-            const paperBtn = createButton('Paper', pub.links.paper);
-            linksDiv.appendChild(paperBtn);
-        }
-
-        // Project page link
-        if (pub.links.projectPage) {
-            const projectBtn = createButton('Project', pub.links.projectPage);
-            linksDiv.appendChild(projectBtn);
-        }
-
-        // Code link
-        if (pub.links.code) {
-            const codeBtn = createButton('Code', pub.links.code);
-            linksDiv.appendChild(codeBtn);
-        }
-
-        // Cite button (always present)
-        const citeBtn = document.createElement('button');
-        citeBtn.className = 'btn btn-cite';
-        citeBtn.textContent = 'Cite';
-        citeBtn.onclick = function() {
-            toggleBibtex(index, citeBtn);
-        };
-        linksDiv.appendChild(citeBtn);
-
-        pubDiv.appendChild(linksDiv);
-
-        // BibTeX container (hidden by default)
-        const bibtexContainer = createBibtexContainer(pub.bibtex, index);
-        pubDiv.appendChild(bibtexContainer);
-
-        publicationsList.appendChild(pubDiv);
-    });
+// Moves a token's leading space outside its highlight, so that lines wrap cleanly
+function appendToken(paragraph, token) {
+    const parts = Array.isArray(token) ? [...token] : [token];
+    if (parts.join('').startsWith(' ')) {
+        const first = parts.findIndex(part => part !== '');
+        parts[first] = parts[first].slice(1);
+        paragraph.append(' ');
+    }
+    paragraph.append(tokenSpan(parts.length > 1 ? parts : parts[0]));
 }
 
-function createButton(text, url) {
-    const btn = document.createElement('a');
-    btn.className = 'btn';
-    btn.textContent = text;
-    btn.href = url;
-    btn.target = '_blank';
-    btn.rel = 'noopener noreferrer';
-    return btn;
+function showBio(view) {
+    byId('bio').replaceChildren(...personalInfo.bio.map((html, i) => {
+        if (view === 'text') return make('p', '', html);
+        const p = make('p');
+        bioTokens[view][i].forEach(token => appendToken(p, token));
+        return p;
+    }));
+    byId('token-count').textContent = view === 'text' ? '' : `${bioTokens[view].flat(1).length} tokens`;
+    byId('switch-options').querySelectorAll('button').forEach(button =>
+        button.setAttribute('aria-pressed', button.dataset.view === view));
 }
 
-function createBibtexContainer(bibtex, index) {
-    const container = document.createElement('div');
-    container.className = 'bibtex-container';
-    container.id = `bibtex-${index}`;
+function setUpBio() {
+    const upToDate = typeof bioTokens !== 'undefined' &&
+        personalInfo.bio.every((html, i) => bioTokens.source[i] === plainText(html));
+    if (upToDate) {
+        bioViews.forEach(([view, label]) => {
+            const button = make('button', '', label);
+            button.type = 'button';
+            button.dataset.view = view;
+            button.dataset.goatcounterClick = `bio as ${view}`;
+            button.onclick = () => showBio(view);
+            byId('switch-options').append(button);
+        });
+        byId('switch').hidden = false;
+    }
+    showBio('text');
+}
 
-    const box = document.createElement('div');
-    box.className = 'bibtex-box';
+/* The rest of the page */
 
-    // Header with label and copy button
-    const header = document.createElement('div');
-    header.className = 'bibtex-header';
+function showContact() {
+    const links = personalInfo.links;
+    byId('photo').src = personalInfo.photo;
+    byId('contact').innerHTML = `<a href="${links.email}">${personalInfo.email}</a>` +
+        externalLink(links.scholar, 'Google Scholar') + externalLink(links.github, 'GitHub') + externalLink(links.twitter, 'X');
+}
 
-    const label = document.createElement('div');
-    label.className = 'bibtex-label';
-    label.textContent = 'BibTeX Citation';
+function showNews() {
+    news.forEach(item => byId('news-list').append(
+        make('li', '', `<span class="date">${item.date}</span><span>${item.text}</span>`)));
+}
 
-    const copyBtn = document.createElement('button');
-    copyBtn.className = 'copy-btn';
-    copyBtn.textContent = 'Copy';
-    copyBtn.id = `copy-btn-${index}`;
-    copyBtn.onclick = function() {
-        copyBibtex(bibtex, index);
+function citation(pub) {
+    const button = make('button', 'link', 'Cite');
+    const box = make('div', 'bibtex');
+    const copy = make('button', 'link', 'Copy');
+    const pre = make('pre');
+    pre.textContent = pub.bibtex;
+    box.hidden = true;
+    box.append(copy, pre);
+    button.type = copy.type = 'button';
+    button.setAttribute('aria-expanded', 'false');
+    button.onclick = () => {
+        box.hidden = !box.hidden;
+        button.setAttribute('aria-expanded', String(!box.hidden));
     };
-
-    header.appendChild(label);
-    header.appendChild(copyBtn);
-    box.appendChild(header);
-
-    // Code block
-    const code = document.createElement('pre');
-    code.className = 'bibtex-code';
-    code.textContent = bibtex;
-    box.appendChild(code);
-
-    container.appendChild(box);
-    return container;
-}
-
-function toggleBibtex(index, button) {
-    const bibtexContainer = document.getElementById(`bibtex-${index}`);
-
-    if (bibtexContainer.classList.contains('show')) {
-        bibtexContainer.classList.remove('show');
-        button.classList.remove('active');
-    } else {
-        bibtexContainer.classList.add('show');
-        button.classList.add('active');
-    }
-}
-
-function copyBibtex(bibtex, index) {
-    // Copy to clipboard
-    navigator.clipboard.writeText(bibtex).then(function() {
-        // Show success feedback
-        const copyBtn = document.getElementById(`copy-btn-${index}`);
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
-        copyBtn.classList.add('copied');
-
-        // Reset after 2 seconds
-        setTimeout(function() {
-            copyBtn.textContent = originalText;
-            copyBtn.classList.remove('copied');
-        }, 2000);
-    }).catch(function(err) {
-        console.error('Failed to copy: ', err);
-        alert('Failed to copy to clipboard');
-    });
-}
-
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offset = 80; // Account for fixed navbar
-            const targetPosition = target.offsetTop - offset;
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
+    copy.onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(pub.bibtex);
+            copy.textContent = 'Copied';
+        } catch {
+            copy.textContent = 'Copy failed';
         }
+        setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
+    };
+    return [button, box];
+}
+
+function showPublications() {
+    publications.forEach(pub => {
+        const authors = pub.authors.replace(personalInfo.name, `<b>${personalInfo.name}</b>`);
+        const venue = pub.status ? `${pub.venue} (${pub.status})` : pub.venue;
+        const text = make('div', '', `<h3>${pub.title}</h3><div class="authors">${authors}</div>` +
+            `<div class="venue">${venue}</div><p>${pub.abstract}</p>`);
+
+        const links = make('div', 'links');
+        [['Paper', pub.links.paper], ['Project page', pub.links.projectPage], ['Code', pub.links.code]].forEach(([label, url]) => {
+            if (!url) return;
+            const link = make('span', '', externalLink(url, label)).firstChild;
+            link.dataset.goatcounterClick = `${label.toLowerCase()}: ${pub.title}`;
+            links.append(link);
+        });
+        const [button, box] = citation(pub);
+        links.append(button);
+        text.append(links, box);
+
+        const key = Object.keys(drawings).find(start => pub.title.startsWith(start));
+        const drawing = make('div', 'drawing', key ? drawings[key] : '');
+        drawing.setAttribute('aria-hidden', 'true');
+
+        const article = make('article', 'publication');
+        article.append(drawing, text);
+        byId('publications-list').append(article);
     });
-});
+}
+
+// Visit statistics: GoatCounter, on the live site only, once a site code is set in data.js
+function loadAnalytics() {
+    if (!analytics.goatcounterCode || location.hostname !== personalInfo.website) return;
+    const script = make('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.dataset.goatcounter = `https://${analytics.goatcounterCode}.goatcounter.com/count`;
+    document.body.append(script);
+}
+
+setUpBio();
+showContact();
+showNews();
+showPublications();
+loadAnalytics();  // last, so that link clicks are tracked too
